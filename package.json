@@ -1,0 +1,45 @@
+{
+  "name": "dsh-agent-preset-standard-zh",
+  "version": "0.1.0",
+  "description": "标准模式（中文）：在 DeepSeek Harness 标准模式基础上使用中文人设，并要求思考过程与回复默认使用简体中文。",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml"
+  ],
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "agent-preset",
+    "chinese",
+    "zh-cn",
+    "cordis",
+    "bundle"
+  ],
+  "license": "MIT",
+  "author": "dbydbydby",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dbydbydby/dsh-agent-preset-standard-zh.git"
+  },
+  "homepage": "https://github.com/dbydbydby/dsh-agent-preset-standard-zh#readme",
+  "bugs": {
+    "url": "https://github.com/dbydbydby/dsh-agent-preset-standard-zh/issues"
+  },
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org",
+    "access": "public"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml",
+      "listedByDefault": true
+    }
+  }
+}
