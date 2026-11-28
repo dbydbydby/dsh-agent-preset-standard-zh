@@ -94,34 +94,11 @@ pnpm add /path/to/dsh-agent-preset-standard-zh
 
 也就是说，中文推理主要贵在输出 token。
 
-## 仓库结构
-
-| 文件 | 作用 |
-|---|---|
-| `cordis.patch.yml` | 预设声明，唯一的实质内容 |
-| `lib/index.js` | 空模块（`export {}`），仅作包入口占位 |
-| `package.json` | 清单：声明 `dsh.bundle.patch` 与 `listedByDefault`，以及 npm 上的仓库/主页/Issue 链接 |
-| `.github/workflows/publish.yml` | 打 `v*` 标签时自动发布到 npm（需配置 `NPM_TOKEN` secret） |
-
-`files` 字段只白名单了 `lib/` 与 `cordis.patch.yml`，所以 README、LICENSE 会自动随包发布，而 CI 配置、`.gitignore` 等不会进入 npm 包。
-
-## 开发与发布
-
-本仓库没有构建步骤，也没有依赖，改完 `cordis.patch.yml` 直接生效。
-
-发布新版本：
-
-```bash
-npm version patch        # 或 minor / major，会同步改 package.json 并打 v* 标签
-git push --follow-tags
-```
-
-若已在 GitHub 仓库设置里添加 `NPM_TOKEN` secret（npm 的 **Automation** 类型 token），推送标签后由 Actions 自动执行 `npm publish`；否则也可以本地 `npm publish`。
-
 ## 反馈
 
 - 问题与建议：[Issues](https://github.com/dbydbydby/dsh-agent-preset-standard-zh/issues)
 - 上游项目：[DeepSeek Harness](https://github.com/deepseek-ai)
+- 想改这份预设、自己发版本：见 [CONTRIBUTING.md](./CONTRIBUTING.md)
 
 ## License
 
