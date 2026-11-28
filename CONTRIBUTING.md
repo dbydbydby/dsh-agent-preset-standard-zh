@@ -27,11 +27,19 @@
 
 ## 发布
 
+npm 对 `npm publish` 强制要求两步验证，GitHub Actions 里没有人能提供验证码，所以 `.github/workflows/publish.yml` 现在只能手动触发、且大概率以 `EOTP` 失败，仅作为将来可用的骨架保留。
+
+实际发布走本地：
+
 ```bash
 npm version patch        # 或 minor / major，会同步改 package.json 并打 v* 标签
 git push --follow-tags
+npm publish --registry=https://registry.npmjs.org
 ```
 
-若已在 GitHub 仓库设置里添加 `NPM_TOKEN` secret（npm 的 **Automation** 类型 token），推送标签后由 Actions 自动执行 `npm publish`；否则也可以本地 `npm publish`。
+两点注意：
+
+- **必须带 `--registry=https://registry.npmjs.org`**。本机默认源是 `registry.npmmirror.com`，镜像站只读，发布时会返回 404（看起来像权限问题，其实是发错地方了）。
+- `npm publish` 遇到 2FA 时会打印一行 `Authenticate your account at: https://www.npmjs.com/auth/cli/...`，浏览器打开点确认即可，不需要手输 6 位码。
 
 发布前建议本地先 `npm pack --dry-run` 确认包内文件列表，应该是 5 个文件（`package.json`、`cordis.patch.yml`、`lib/index.js`、`README.md`、`LICENSE`）。

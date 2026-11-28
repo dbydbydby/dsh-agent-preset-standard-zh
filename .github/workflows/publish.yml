@@ -1,9 +1,11 @@
 name: publish
 
+# npm 目前对 `npm publish` 强制要求两步验证（2FA），runner 里无法提供一次性验证码，
+# 因此这个 workflow 现在跑起来会以 EOTP 失败。保留为手动触发的骨架，
+# 等 npm 放宽限制后把触发方式改回 push tags 即可。
+# 当前的实际发布流程见 CONTRIBUTING.md。
 on:
-  push:
-    tags:
-      - "v*"
+  workflow_dispatch:
 
 permissions:
   contents: read
