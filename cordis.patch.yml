@@ -1,6 +1,8 @@
 # Agent preset standard-zh: 标准模式（中文）.
-# Full copy of the `standard` preset with a Chinese persona and a Chinese
-# reasoning-language rule; every other plugin row is identical to standard.
+# Full copy of the DSH 0.3.0-rc.1 `standard` preset with a Chinese persona and a
+# Chinese reasoning-language rule; every other plugin row is identical to standard.
+# (Updated 2026-12-14: tool-office -> tool-cordis + tool-document, dropped the
+# tool-fs applyPatch override that 0.3.0 no longer seeds.)
 - insert:
     - id: preset-standard-zh
       name: '@deepseek-ai/dsh-agent-preset'
@@ -37,9 +39,6 @@
             disabled: !!js process.platform !== 'win32'
           - id: tool-fs
             name: '@deepseek-ai/dsh-tool-fs'
-            config:
-              # Set false to drop the apply_patch tool beside edit.
-              applyPatch: false
           - id: tool-fs-search
             name: '@deepseek-ai/dsh-tool-fs-search'
             config:
@@ -136,10 +135,12 @@
             config:
               fetch: true
               searchTimeoutMs: 60000
+          - id: tool-cordis
+            name: '@deepseek-ai/dsh-tool-cordis'
           - id: present
             name: '@deepseek-ai/dsh-tool-present'
-          - id: tool-office
-            name: '@deepseek-ai/dsh-tool-office'
+          - id: tool-document
+            name: '@deepseek-ai/dsh-tool-document'
           - id: tool-plugin-manager
             name: '@deepseek-ai/dsh-plugin-manager/tools'
             disabled: !!js "!ctx.get('profileContext')"
