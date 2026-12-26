@@ -1,7 +1,7 @@
 {
   "name": "dsh-agent-preset-standard-zh",
-  "version": "0.2.0",
-  "description": "标准模式（中文）：在 DeepSeek Harness 标准模式基础上使用中文人设，并要求思考过程与回复默认使用简体中文（适配 DSH 0.3.0-rc.1）。",
+  "version": "0.3.0",
+  "description": "标准模式（中文）：在 DeepSeek Harness 标准模式基础上使用中文人设，并要求思考过程与回复默认使用简体中文（适配 DSH 0.4.0-rc.1）。",
   "type": "module",
   "main": "lib/index.js",
   "exports": {
@@ -33,7 +33,7 @@
     "url": "https://github.com/dbydbydby/dsh-agent-preset-standard-zh/issues"
   },
   "engines": {
-    "dsh": "^0.3.0-rc.1"
+    "dsh": "^0.4.0-rc.1"
   },
   "publishConfig": {
     "registry": "https://registry.npmjs.org",
